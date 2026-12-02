@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="number" id="input1" />
+    <input type="number" id="input2" />
+    <button id="button">
+        +
+    </button>
+    <button id="button2">
+        -
+    </button>
+    <button id="button3">
+        "<=>"
+    </button>
+
+
+    <p>сложение:</p>
+    <p id="result1"></p>
+    <p>вычетание:</p>
+    <p id="result2"></p>
+    <p>больше меньше равно:</p>
+    <p id="result3"></p>
+
+</body>
+<script>
+    const input1 = document.getElementById("input1");
+    const input2 = document.getElementById("input2");
+    const button = document.getElementById("button");
+    const button2 = document.getElementById("button2");
+    const button3 = document.getElementById("button3");
+
+    const p = document.getElementById("result1");
+    const p2 = document.getElementById("result2");
+    const p3 = document.getElementById("result3");
+
+    button.addEventListener('click', () => {
+        const num1 = input1.value;
+        const num2 = input2.value;
+
+        p.textContent = Number(num1) + Number(num2)
+    })
+
+    button2.addEventListener('click', () => {
+        const num1 = input1.value;
+        const num2 = input2.value;
+
+        p2.textContent = Number(num1) - Number(num2)
+    })
+
+    button3.addEventListener('click', () => {
+        const num1 = Number(input1.value);
+        const num2 = Number(input2.value);
+
+        if (num1 > num2) {
+    p3.textContent = `${num1} > ${num2}`;
+  } else if (num1 < num2) {
+    p3.textContent = `${num1} < ${num2}`;
+  } else {
+    p3.textContent = `${num1} = ${num2}`;
+  }
+    })
+
+
+
+
+</script>
+
+</html>
