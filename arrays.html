@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Перелік справ</title>
+  <style>
+    body {
+      background-color: #141414;
+      color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      padding: 24px;
+    }
+
+    /* Стилизация элементов под таблицу через CSS */
+    .tasks-table {
+      display: table;
+      width: 100%;
+      max-width: 820px;
+      border-collapse: collapse;
+      background-color: #1e1e1e;
+      border: 1px solid #383838;
+    }
+
+    .tasks-header {
+      display: table-row;
+      background-color: #2a2a2a;
+      font-weight: bold;
+    }
+
+    .tasks-row {
+      display: table-row;
+    }
+
+    .tasks-row:hover {
+      background-color: #252525;
+    }
+
+    .tasks-cell {
+      display: table-cell;
+      padding: 10px 14px;
+      border: 1px solid #383838;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div id="taskDiv"></div>
+
+  <script>
+    var tasks = [
+      {
+        name: "Виконати домашнє завдання",
+        importance: "висока",
+        timeStart: "18:00",
+        timeFinish: "19:00",
+        duration: 60
+      },
+      {
+        name: "Погуляти з собакою",
+        importance: "середня",
+        timeStart: "19:30",
+        timeFinish: "20:00",
+        duration: 30
+      },
+      {
+        name: "Приготувати вечерю",
+        importance: "висока",
+        timeStart: "20:00",
+        timeFinish: "21:00",
+        duration: 60
+      }
+    ];[cite: 2]
+
+    var taskDiv = document.getElementById("taskDiv");[cite: 2]
+
+    var html = '<div class="tasks-table">' +
+      '<div class="tasks-header">' +
+        '<div class="tasks-cell">Справа</div>' +
+        '<div class="tasks-cell">Важливість</div>' +
+        '<div class="tasks-cell">Час початку</div>' +
+        '<div class="tasks-cell">Час завершення</div>' +
+        '<div class="tasks-cell">Тривалість (хв)</div>' +
+      '</div>';
+
+    for (var i = 0; i < tasks.length; i++) {
+      html += '<div class="tasks-row">' +
+        '<div class="tasks-cell">' + tasks[i].name + '</div>' +
+        '<div class="tasks-cell">' + tasks[i].importance + '</div>' +
+        '<div class="tasks-cell">' + tasks[i].timeStart + '</div>' +
+        '<div class="tasks-cell">' + tasks[i].timeFinish + '</div>' +
+        '<div class="tasks-cell">' + tasks[i].duration + ' хв</div>' +
+      '</div>';
+    }
+
+    html += '</div>';
+    taskDiv.innerHTML = html;
+  </script>
+</body>
+</html>
